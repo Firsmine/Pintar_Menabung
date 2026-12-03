@@ -184,6 +184,7 @@
     height: auto;
   }
   button,
+  .button,
   input,
   select,
   optgroup,

@@ -8,8 +8,10 @@ const user = ref(
 );
 const token = ref(localStorage.getItem("token") || null);
 const isLoggedIn = computed(() => !!token.value);
+const error = ref(null);
 
 async function register(name, email, password) {
+  error.value = null;
   try {
     const response = await api.post("/auth/register", {
       name,
@@ -27,14 +29,16 @@ async function register(name, email, password) {
     localStorage.setItem("token", data.token);
     router.push("/overview");
   } catch (err) {
-    console.error("Register failed", err);
+    error.value = err.response?.data?.message || "Register failed";
     throw err;
+  } finally {
+    router.push("/overview");
   }
 }
 
 async function login(email, password) {
   try {
-    const response = await post.api("/auth/login", {
+    const response = await api.post("/auth/login", {
       email,
       password,
     });
@@ -48,8 +52,10 @@ async function login(email, password) {
     localStorage.setItem("user", JSON.stringify(user.value));
     localStorage.setItem("token", data.token);
   } catch (err) {
-    console.error("Register failed", err);
+    console.error("Login failed", err);
     throw err;
+  } finally {
+    router.push("/overview");
   }
 }
 

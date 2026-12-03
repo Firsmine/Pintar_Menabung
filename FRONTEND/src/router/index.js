@@ -35,16 +35,16 @@ const router = createRouter({
     },
   ],
 });
-// router.beforeEach((to) => {
-//   const authenticated = isAuthenticated();
-//   if (to.meta.guessOnly && authenticated) {
-//     return { name: overview };
-//   }
-//   if (to.meta.requiredAuth && !authenticated) {
-//     return {
-//       name: "login",
-//       query: { redirect: to.fullPath },
-//     };
-//   }
-// });
+router.beforeEach((to) => {
+  const authenticated = isAuthenticated();
+  if (to.meta.guessOnly && authenticated) {
+    return { name: "overview" };
+  }
+  if (to.meta.requiredAuth && !authenticated) {
+    return {
+      name: "login",
+      query: { redirect: to.fullPath },
+    };
+  }
+});
 export default router;
