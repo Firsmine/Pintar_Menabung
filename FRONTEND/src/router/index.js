@@ -38,7 +38,7 @@ const router = createRouter({
 // router.beforeEach((to) => {
 //   const authenticated = isAuthenticated();
 //   if (to.meta.guessOnly && authenticated) {
-//     return { name: wallets };
+//     return { name: overview };
 //   }
 //   if (to.meta.requiredAuth && !authenticated) {
 //     return {

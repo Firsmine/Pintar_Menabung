@@ -40,7 +40,9 @@ class TransactionController extends Controller
         });
 
         return response()->json([
-            $transactions
+            'status' => 'success',
+            'message' => 'Get transactions successful',
+            'data' => $transactions
         ], 200);
     }
 
@@ -86,7 +88,7 @@ class TransactionController extends Controller
                 'message' => 'Not found'
             ], 404);
         }
-        if (!$transaction->where('user_id', $request->user())) {
+        if ($transaction->wallet->user_id !== $request->user()->id) {
             return response()->json([
                 'status' => 'error',
                 'Forbidden access'

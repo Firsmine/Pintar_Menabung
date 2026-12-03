@@ -1,4 +1,19 @@
-<script setup></script>
+<script setup>
+import { onMounted } from "vue";
+import { useWalletStore } from "../stores/wallet";
+import { useTransactionStore } from "../stores/transaction";
+
+const walletStore = useWalletStore();
+const transactionStore = useTransactionStore();
+onMounted(async () => {
+  await Promise.all([
+    walletStore.getWallets(),
+    transactionStore.getTransactions({
+      per_page: 10,
+    }),
+  ]);
+});
+</script>
 
 <template>
   <div class="max-w-[768px] mx-auto">
@@ -37,18 +52,23 @@
           </button>
 
           <!-- Wallet Card 1 -->
-          <a
-            href="/wallets/1"
+          <RouterLink
+            v-for="wallet in walletStore.wallets"
+            :key="wallet.id"
+            :to="`/wallets/${wallet.id}`"
             class="p-5 border border-slate-700 rounded-xl inline-block pe-12 whitespace-nowrap hover:bg-slate-800"
           >
-            <div class="font-medium text-slate-400 mb-1.5">My Wallet</div>
-            <div class="font-semibold amount line-clamp-1 text-2xl lg:text-3xl">
-              Rp 1.000.000
+            <div class="font-medium text-slate-400 mb-1.5">
+              {{ wallet.name }}
             </div>
-          </a>
+            <div class="font-semibold amount line-clamp-1 text-2xl lg:text-3xl">
+              {{ wallet.currency_code }}
+              {{ Number(wallet.balance).toLocaleString("id-ID") }}
+            </div>
+          </RouterLink>
 
           <!-- Wallet Card 2 -->
-          <a
+          <!-- <a
             href="/wallets/2"
             class="p-5 border border-slate-700 rounded-xl inline-block pe-12 whitespace-nowrap hover:bg-slate-800"
           >
@@ -56,7 +76,7 @@
             <div class="font-semibold amount line-clamp-1 text-2xl lg:text-3xl">
               Rp 5.000.000
             </div>
-          </a>
+          </a> -->
         </div>
       </div>
 
@@ -137,9 +157,14 @@
       </div>
 
       <div class="modal-body">
-        <form class="flex flex-col gap-6">
+        <form @submit.prevent="handleAddWallet" class="flex flex-col gap-6">
           <div class="rounded-xl overflow-hidden">
-            <select name="currency_code" id="currency_code" class="form-input">
+            <select
+              v-model="currency_code"
+              name="currency_code"
+              id="currency_code"
+              class="form-input"
+            >
               <option value="" disabled selected>Select Currency</option>
               <option value="IDR">IDR</option>
               <option value="USD">USD</option>
@@ -147,6 +172,7 @@
             </select>
 
             <input
+              v-model="walletName"
               type="text"
               id="name"
               name="name"

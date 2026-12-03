@@ -11,7 +11,7 @@ class CurrencyCategoryController extends Controller
 {
     public function currency()
     {
-        if (Auth::user()) {
+        if (!Auth::check()) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Unauthenticated'

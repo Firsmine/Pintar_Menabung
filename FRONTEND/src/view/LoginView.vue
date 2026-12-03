@@ -39,7 +39,7 @@
       </form>
 
       <div class="text-center text-gray-300 mt-5">
-        Does not have an account?
+        Don't have an account?
         <RouterLink to="/register" class="text-blue-400 hover:underline">
           Register
         </RouterLink>

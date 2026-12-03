@@ -1,4 +1,64 @@
-<script setup></script>
+<script setup>
+import { onMounted } from "vue";
+import { useRoute } from "vue-router";
+import { useWalletStore } from "../stores/wallet";
+import { ref } from "vue";
+
+const route = useRoute();
+const walletStore = useWalletStore();
+const editing = ref(false);
+const editedName = ref("");
+const selectedMonth = ref(new Date().getMonth() + 1);
+const selectedYear = ref(new Date().getFullYear());
+const years = Array.from(
+  { length: 2030 - 2015 + 1 },
+  (_, index) => 2015 + index,
+);
+
+onMounted(async () => {
+  await Promise.all([
+    walletStore.getWallet(route.params.walletId),
+    transactionStore.getTransactions({
+      wallet_id: route.params.walletId,
+      month: selectedMonth.value,
+      year: selectedYear.value,
+    }),
+  ]);
+});
+
+function startEditing() {
+  editedName.value = walletStore.currentWallet.name;
+  editing.value = true;
+}
+async function saveWalletName() {
+  if (!editedName.value.trim()) {
+    await deleteWalletConfirmation();
+    return;
+  }
+  await walletStore.updateWallet(route.params.walletId, {
+    name: editedName.value,
+  });
+  editing.value = false;
+}
+async function deleteWalletConfirmation() {
+  if (confirm("Are you sure you want to delete this wallet?")) {
+    await walletStore.deleteWallet(route.params.walletId);
+    router.push("/");
+  } else {
+    editing.value = false;
+  }
+}
+async function report() {
+  await api.get("/reports/summary-by-category/expense", {
+    params: {
+      wallet_id: route.params.walletId,
+      month: selectedMonth.value,
+      year: selectedYear.value,
+    },
+  });
+}
+</script>
+
 <template>
   <div class="max-w-[768px] mx-auto">
     <main
@@ -6,17 +66,30 @@
     >
       <!-- Wallet name -->
       <div class="flex items-center gap-3.5">
-        <a
-          href="/"
+        <RouterLink
+          to="/"
           class="btn btn text-lg! aspect-[1/1] inline-flex! bg-transparent! p-3.5! border border-slate-700 items-center justify-center leading-[1]"
         >
           ←
-        </a>
+        </RouterLink>
 
-        <h1 class="font-semibold line-clamp-1">Wallet Name</h1>
+        <h1
+          v-if="!editing"
+          @click="startEditing"
+          class="font-semibold line-clamp-1"
+        >
+          {{ walletStore.currentWallet?.name }}
+        </h1>
 
         <!-- Edit wallet name -->
-        <input type="text" class="hidden" />
+        <input
+          v-else
+          v-model="editedName"
+          @keyup.enter="saveWalletName"
+          autofocus
+          type="text"
+          class="hidden"
+        />
       </div>
 
       <div class="w-full max-w-[700px] mx-auto">
@@ -28,7 +101,14 @@
             <h2 class="text-lg text-slate-400 font-medium mb-1">
               Total balance
             </h2>
-            <div class="font-semibold line-clamp-1 text-4xl">Rp 0</div>
+            <div class="font-semibold line-clamp-1 text-4xl">
+              {{ walletStore.currentWallet?.currency_code }}
+              {{
+                Number(walletStore.currentWallet?.balance ?? 0).toLocaleString(
+                  "id-ID",
+                )
+              }}
+            </div>
           </div>
 
           <div class="flex items-center gap-3">
