@@ -1,10 +1,14 @@
 <script setup>
-import { RouterView } from "vue";
+import { RouterView } from "vue-router";
+import NavBar from "./components/NavBar.vue";
 </script>
 
 <template>
   <div class="container">
-    <RouterView />
+    <NavBar />
+    <div class="main">
+      <RouterView />
+    </div>
   </div>
 </template>
 

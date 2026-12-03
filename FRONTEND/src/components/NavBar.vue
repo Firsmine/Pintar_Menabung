@@ -10,7 +10,7 @@ const route = useRoute();
     </h1>
 
     <nav
-      v-if="route.name !== 'login' && route.name !== register"
+      v-if="route.name !== 'login' && route.name !== 'register'"
       class="flex gap-3"
     >
       <RouterLink to="/wallets">Home</RouterLink>
