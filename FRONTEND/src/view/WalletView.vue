@@ -1,13 +1,9 @@
+<script setup>
+import NavBar from "../components/NavBar.vue";
+</script>
 <template>
   <div class="max-w-[768px] mx-auto">
-    <header class="h-[80px] px-5 flex items-center justify-between">
-      <h1 class="text-xl tracking-wide font-medium">
-        Pintar<span class="font-bold text-green-500">Menabung</span>
-      </h1>
-      <nav class="flex gap-3">
-        <a href="/">Home</a>
-      </nav>
-    </header>
+    <NavBar />
 
     <main
       class="px-5 py-8 lg:p-10 bg-slate-900 border border-slate-800 rounded-tl-3xl rounded-tr-3xl shadow flex flex-col gap-10 h-[calc(100vh_-_80px)] overflow-y-auto"
