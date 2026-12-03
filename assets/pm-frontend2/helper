@@ -1,0 +1,10 @@
+
+async function handle(e){
+    e.preventDefault()
+    const res = await fetch(`${BASE_URL}/test`,{
+        method:"",
+        headers:jsonHeader(true),
+        body:JSON.stringify({})
+    })
+    const data = await res.json()
+}
