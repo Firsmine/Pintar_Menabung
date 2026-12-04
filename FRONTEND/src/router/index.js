@@ -22,7 +22,7 @@ const router = createRouter({
       meta: { guessOnly: true, title: "PintarMenabung - Login" },
     },
     {
-      path: "/wallets",
+      path: "/wallets/:id",
       name: "wallets",
       component: WalletView,
       meta: { requiredAuth: true, title: "PintarMenabung - Wallets" },

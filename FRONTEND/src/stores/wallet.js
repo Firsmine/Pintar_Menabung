@@ -14,13 +14,15 @@ async function getWallets() {
     wallets.value = response.data.data.wallets;
   } catch (err) {
     error.value = err.response?.data?.message || "Failed to get wallets";
+    console.log("Status:", err.response?.status);
+    console.log("Message:", err.response?.data);
     throw err;
   } finally {
     loading.value = false;
   }
 }
 
-async function getWallet(id) {
+async function getWalletDetail(id) {
   loading.value = true;
   error.value = null;
   try {
@@ -81,7 +83,7 @@ export function useWalletStore() {
     loading,
     error,
     getWallets,
-    getWallet,
+    getWalletDetail,
     addWallet,
     updateWallet,
     deleteWallet,

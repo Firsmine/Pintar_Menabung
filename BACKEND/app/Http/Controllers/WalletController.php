@@ -16,10 +16,11 @@ class WalletController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $user = $request->user();
         $wallets = Wallet::where('user_id', Auth::id())->get();
-        if ($wallets->isEmpty()) {
+        if (!$user) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Forbidden access'
